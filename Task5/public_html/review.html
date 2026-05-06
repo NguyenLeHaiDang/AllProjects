@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Review</title>
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial;
+                background: #f3f4f6;
+            }
+
+            .header {
+                background: #1f2937;
+                color: white;
+                padding: 15px 30px;
+                font-weight: bold;
+            }
+
+            .container {
+                max-width: 800px;
+                margin: 30px auto;
+            }
+
+            .question {
+                background: white;
+                padding: 20px;
+                margin-bottom: 15px;
+                border-radius: 10px;
+            }
+
+            .correct {
+                background: #d1fae5;
+            }
+
+            .wrong {
+                background: #fee2e2;
+            }
+
+            .option {
+                margin: 5px 0;
+                padding: 6px;
+                border-radius: 5px;
+            }
+
+            .right-answer {
+                font-weight: bold;
+                color: green;
+            }
+
+            .your-answer {
+                color: red;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="header" id="title"></div>
+
+        <div class="container" id="reviewBox"></div>
+
+        <script>
+            const result = JSON.parse(localStorage.getItem("examResult"));
+
+            document.getElementById("title").innerText = result.examTitle + " Review";
+
+            const container = document.getElementById("reviewBox");
+
+            result.questions.forEach((q, i) => {
+                const userAns = result.answers[i];
+                const correct = q.answer;
+
+                const div = document.createElement("div");
+                div.className = "question " + (userAns === correct ? "correct" : "wrong");
+
+                let html = `<h3>Q${i + 1}: ${q.q}</h3>`;
+
+                q.options.forEach((opt, idx) => {
+                    let className = "option";
+
+                    if (idx === correct)
+                        className += " right-answer";
+                    if (idx === userAns && idx !== correct)
+                        className += " your-answer";
+
+                    html += `<div class="${className}">${opt}</div>`;
+                });
+
+                div.innerHTML = html;
+                container.appendChild(div);
+            });
+        </script>
+
+    </body>
+</html>

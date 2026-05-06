@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task 1</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      scroll-behavior: smooth;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      background: url('https://via.placeholder.com/1500x500') no-repeat center center;
+      background-size: cover;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+    }
+
+    footer {
+      background-color: #343a40;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      display: none;
+      z-index: 99;
+      border-radius: 50%;
+    }
+
+    .auth-container {
+      max-width: 400px;
+      margin: 50px auto;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">
+    <img src="ISAT_Menu_Siffrin_ACT5_FULL.png" alt="Logo" height="40">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+        <li class="nav-item">
+          <button class="btn btn-primary ms-3" onclick="showAuth()">Login/Signup</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+<main id="homeSection">
+  <section class="hero">
+    <h1>Welcome to Dang's Website</h1>
+    <p>Building modern web pages with Bootstrap</p>
+    <button class="btn btn-light btn-lg" onclick="showAuth()">Get Started</button>
+  </section>
+</main>
+
+<div class="auth-container card p-4 shadow" id="authSection">
+  <h3 class="text-center mb-3" id="formTitle">Login</h3>
+
+  <form onsubmit="handleAuth(event)">
+    <div class="mb-3">
+      <input type="email" class="form-control" placeholder="Email" required>
+    </div>
+    <div class="mb-3">
+      <input type="password" class="form-control" placeholder="Password" required>
+    </div>
+    <button type="submit" class="btn btn-primary w-100" id="submitBtn">Login</button>
+  </form>
+
+  <p class="text-center mt-3">
+    <span id="switchText">Don't have an account?</span>
+    <a href="#" onclick="switchMode()">Sign up</a>
+  </p>
+</div>
+<footer>
+  <p>&copy; 2026 Dang Le Hai Nguyen</p>
+  <div>
+  <a href="https://facebook.com/VoidborneMiya" target="_blank" class="text-white">
+    <i class="bi bi-facebook mx-2"></i>
+  </a>
+
+  <a href="https://x.com" target="_blank" class="text-white">
+    <i class="bi bi-twitter mx-2"></i>
+  </a>
+
+  <a href="https://instagram.com" target="_blank" class="text-white">
+    <i class="bi bi-instagram mx-2"></i>
+  </a>
+</div>
+</footer>
+<button id="scrollTopBtn" class="btn btn-primary">
+  <i class="bi bi-arrow-up"></i>
+</button>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+  let isLogin = true;
+
+  function showAuth() {
+    document.getElementById("homeSection").style.display = "none";
+    document.getElementById("authSection").style.display = "block";
+  }
+
+  function switchMode() {
+    isLogin = !isLogin;
+
+    document.getElementById("formTitle").innerText = isLogin ? "Login" : "Sign Up";
+    document.getElementById("submitBtn").innerText = isLogin ? "Login" : "Sign Up";
+    document.getElementById("switchText").innerText = isLogin 
+      ? "Don't have an account?" 
+      : "Already have an account?";
+  }
+
+  function handleAuth(event) {
+    event.preventDefault();
+
+    if (isLogin) {
+      alert("Welcome to home page!");
+      location.reload();
+    } else {
+      alert("You registered successfully!");
+      switchMode();
+    }
+  }
+  const scrollTopBtn = document.getElementById("scrollTopBtn");
+  window.onscroll = function() {
+    if (document.body.scrollTop > 100 || document.documentElement.scrollTop > 100) {
+      scrollTopBtn.style.display = "block";
+    } else {
+      scrollTopBtn.style.display = "none";
+    }
+  };
+
+  scrollTopBtn.onclick = function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+</script>
+
+</body>
+</html>

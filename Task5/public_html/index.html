@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>Tech Skill Exams</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <style>
+            body {
+                margin: 0;
+                font-family: Arial, Helvetica, sans-serif;
+                background: #f3f4f6;
+            }
+
+            /* Header */
+            .header {
+                background: #1f2937;
+                color: white;
+                padding: 15px 30px;
+                font-weight: bold;
+                font-size: 20px;
+            }
+
+            /* Container */
+            .container {
+                max-width: 1100px;
+                margin: 40px auto;
+                text-align: center;
+            }
+
+            /* Filter buttons */
+            .filters {
+                margin-bottom: 30px;
+            }
+
+            .filters button {
+                padding: 8px 18px;
+                border-radius: 8px;
+                border: 1px solid #3b82f6;
+                background: white;
+                color: #3b82f6;
+                margin: 0 5px;
+                cursor: pointer;
+            }
+
+            .filters button.active {
+                background: #3b82f6;
+                color: white;
+            }
+
+            /* Grid */
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 20px;
+            }
+
+            /* Card */
+            .card {
+                background: white;
+                border-radius: 10px;
+                padding: 25px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            }
+
+            .card h3 {
+                margin-bottom: 10px;
+            }
+
+            .card p {
+                color: #555;
+                font-size: 14px;
+                min-height: 50px;
+            }
+
+            .card button {
+                margin-top: 15px;
+                padding: 8px 16px;
+                border: none;
+                border-radius: 6px;
+                background: #3b82f6;
+                color: white;
+                cursor: pointer;
+            }
+
+            .card button:hover {
+                background: #2563eb;
+            }
+
+            /* Responsive */
+            @media (max-width: 900px) {
+                .grid {
+                    grid-template-columns: repeat(2, 1fr);
+                }
+            }
+
+            @media (max-width: 600px) {
+                .grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="header">
+            Tech Skill Exams
+        </div>
+
+        <div class="container">
+
+            <div class="filters">
+                <button class="active" onclick="filterCards('all', this)">All</button>
+                <button onclick="filterCards('java', this)">Java</button>
+                <button onclick="filterCards('python', this)">Python</button>
+                <button onclick="filterCards('cpp', this)">C++</button>
+            </div>
+
+            <div class="grid">
+
+                <div class="card" data-lang="java">
+                    <h3>Java Basic</h3>
+                    <p>Test your fundamental knowledge of Java syntax and concepts.</p>
+                    <button onclick="startExam('Java Basic')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="java">
+                    <h3>Java Intermediate</h3>
+                    <p>Challenge yourself with object-oriented and collection-based questions.</p>
+                    <button onclick="startExam('Java Intermediate')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="java">
+                    <h3>Java Advanced</h3>
+                    <p>Test advanced Java skills like Streams, Concurrency, and Spring Boot.</p>
+                    <button onclick="startExam('Java Advanced')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="python">
+                    <h3>Python Basic</h3>
+                    <p>Start your Python journey with variables, loops, and conditions.</p>
+                    <button onclick="startExam('Python Basic')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="python">
+                    <h3>Python Intermediate</h3>
+                    <p>Explore data structures, functions, and modules in Python.</p>
+                    <button onclick="startExam('Python Intermediate')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="python">
+                    <h3>Python Advanced</h3>
+                    <p>Master advanced Python topics including OOP and decorators.</p>
+                    <button onclick="startExam('Python Advanced')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="cpp">
+                    <h3>C++ Basic</h3>
+                    <p>Learn the basics of C++ syntax, variables, and control structures.</p>
+                    <button onclick="startExam('CPP Basic')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="cpp">
+                    <h3>C++ Intermediate</h3>
+                    <p>Improve your understanding of classes, pointers, and templates.</p>
+                    <button onclick="startExam('CPP Intermediate')">Take Exam</button>
+                </div>
+
+                <div class="card" data-lang="cpp">
+                    <h3>C++ Advanced</h3>
+                    <p>Dive into memory management, STL, and advanced object-oriented design.</p>
+                    <button onclick="startExam('CPP Advanced')">Take Exam</button>
+                </div>
+
+            </div>
+
+        </div>
+        <script>
+            function filterCards(lang, btn) {
+                const cards = document.querySelectorAll('.card');
+                const buttons = document.querySelectorAll('.filters button');
+
+                // update active button
+                buttons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                cards.forEach(card => {
+                    if (lang === 'all' || card.dataset.lang === lang) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            }
+
+            function startExam(examName) {
+                localStorage.setItem("examTitle", examName);
+                window.location.href = "exam.html";
+            }
+        </script>
+    </body>
+</html>

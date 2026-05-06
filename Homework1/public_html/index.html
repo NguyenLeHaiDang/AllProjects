@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+    <head>
+        <title>FA Survey Form</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+
+    <h2>FA Survey Form</h2>
+    <p class="form-description">
+    Thank you for taking the time to help us improve the platform
+    </p>
+
+    <form>
+
+        <div class="form-group">
+            <label for="name">Name</label>
+            <input 
+                type="text"
+                id="name"
+                name="name"
+                class="form-control"
+                placeholder="Enter your name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="Enter your Email"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="age">Age (optional)</label>
+            <input 
+                type="number"
+                id="age"
+                name="age"
+                class="form-control"
+                placeholder="Age"
+            >
+        </div>
+        <div class="form-group">
+            <label for="role">Which option best describes your current role?</label>
+            <select 
+                id="role"
+                name="role"
+                class="form-control"
+                required
+            >
+                <option value="">Select current role</option>
+                <option value="student">Student</option>
+                <option value="full-time">Full-time Job</option>
+                <option value="part-time">Part-time Job</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Would you recommend FA to a friend?</label>
+
+            <div>
+                <input 
+                    type="radio"
+                    id="definitely"
+                    name="recommend"
+                    value="definitely"
+                    class="input-radio"
+                    required
+                >
+                <label for="definitely">Definitely</label>
+            </div>
+
+            <div>
+                <input 
+                    type="radio"
+                    id="maybe"
+                    name="recommend"
+                    value="maybe"
+                    class="input-radio"
+                >
+                <label for="maybe">Maybe</label>
+            </div>
+
+            <div>
+                <input 
+                    type="radio"
+                    id="not-sure"
+                    name="recommend"
+                    value="not-sure"
+                    class="input-radio"
+                >
+                <label for="not-sure">Not sure</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>What would you like to see improved? (Check all that apply)</label>
+
+            <div>
+                <input 
+                    type="checkbox"
+                    id="front-end"
+                    name="improvement"
+                    value="front-end"
+                    class="input-checkbox"
+                >
+                <label for="front-end">Front-end Projects</label>
+            </div>
+
+            <div>
+                <input 
+                    type="checkbox"
+                    id="back-end"
+                    name="improvement"
+                    value="back-end"
+                    class="input-checkbox"
+                >
+                <label for="back-end">Back-end Projects</label>
+            </div>
+
+            <div>
+                <input 
+                    type="checkbox"
+                    id="ai"
+                    name="improvement"
+                    value="ai"
+                    class="input-checkbox"
+                >
+                <label for="ai">AI</label>
+            </div>
+
+            <div>
+                <input 
+                    type="checkbox"
+                    id="ml"
+                    name="improvement"
+                    value="ml"
+                    class="input-checkbox"
+                >
+                <label for="ml">Machine Learning</label>
+            </div>
+
+            <div>
+                <input 
+                    type="checkbox"
+                    id="soft-skills"
+                    name="improvement"
+                    value="soft-skills"
+                    class="input-checkbox"
+                >
+                <label for="soft-skills">Soft Skills</label>
+            </div>
+
+            <div>
+                <input 
+                    type="checkbox"
+                    id="presentation"
+                    name="improvement"
+                    value="presentation"
+                    class="input-checkbox"
+                >
+                <label for="presentation">Presentation Skills</label>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="comments">Any comments or suggestions?</label>
+            <textarea 
+                id="comments"
+                name="comments"
+                class="input-textarea"
+                placeholder="Enter your comment here..."
+            ></textarea>
+        </div>
+
+        <div class="form-group">
+            <button type="submit" class="submit-button">Submit</button>
+        </div>
+    </form>
+    <div id="result"></div>
+    <div id="mock-data">
+    <h3>Common Improvement Suggestions</h3>
+    <ul id="suggestion-list"></ul>
+</div>
+    <script src="js/script.js"></script>
+</body>
+</html>

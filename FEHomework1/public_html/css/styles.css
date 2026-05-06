@@ -1,0 +1,50 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/ClientSide/css.css to edit this template
+*/
+/* 
+    Created on : Feb 23, 2026, 8:50:32 AM
+    Author     : ADMIN
+*/
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    line-height: 1.6;
+    background-color: #FFFFFF; 
+    color: #333;
+}
+.navbar.bg-dark {
+    background-color: #5BCEFA !important; 
+}
+
+.navbar .nav-link, .navbar .navbar-brand {
+    color: #FFFFFF !important; 
+}
+
+#home.bg-primary {
+    background-color: #F5A9B8 !important; 
+    padding: 100px 0; 
+    color: #FFFFFF;
+}
+
+section {
+    padding: 80px 0; 
+    background-color: #FFFFFF;
+}
+
+section#contact {
+    background-color: #F5A9B8 !important;  
+    border-top: none !important;          
+}
+
+#github {
+    background-color: #5BCEFA;
+    color: #FFFFFF;
+    padding: 80px 0;
+}
+
+footer { 
+    background-color: #5BCEFA !important;  
+    color: #FFFFFF; 
+    font-size: 0.9rem; 
+    padding: 20px 0; 
+}

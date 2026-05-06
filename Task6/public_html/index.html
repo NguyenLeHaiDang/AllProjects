@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do List & Meeting Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        
+        .task-completed {
+            text-decoration: line-through !important;
+            color: #9ca3af !important;
+            opacity: 0.6;
+            transition: all 0.3s ease;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50 p-4 md:p-10">
+
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">📅 To-Do List & Meeting Planner</h1>
+
+        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm mb-6">
+            <h2 class="text-xl font-bold mb-4">Add Task</h2>
+            <div class="flex flex-col md:flex-row gap-3">
+                <input id="taskTitle" type="text" placeholder="Task Title"
+                    class="flex-grow p-2 border rounded border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none">
+                <input id="taskDate" type="date" class="p-2 border rounded border-gray-300 outline-none">
+                <button onclick="addTask()"
+                    class="bg-blue-600 text-white px-8 py-2 rounded font-semibold hover:bg-blue-700 transition">Add
+                    Task</button>
+            </div>
+        </div>
+
+        <div class="mb-8">
+            <h2 class="text-xl font-bold mb-4">Tasks</h2>
+            <div id="taskList" class="space-y-3">
+                <div class="flex items-center justify-between bg-white p-3 rounded border border-gray-200 shadow-sm">
+                    <span class="task-text text-gray-800">Update Sprint 1 — 2026-04-03</span>
+
+                    <div class="flex gap-2">
+                        <button onclick="completeTask(this, 'Update Sprint 1', '2026-04-03')"
+                            class="bg-emerald-600 text-white px-3 py-1 rounded text-sm font-medium hover:bg-emerald-700">Done</button>
+
+                        <button onclick="openMeetingModal('Update Sprint 1')"
+                            class="meeting-btn border border-gray-400 text-gray-600 px-3 py-1 rounded text-sm hover:bg-gray-50">Create
+                            Meeting</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
+            <h2 class="text-xl font-bold mb-4">Calendar</h2>
+            <div id="calendarLog" class="space-y-2">
+            </div>
+        </div>
+    </div>
+
+    <div id="meetingModal"
+        class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-md p-6">
+            <div class="flex justify-between items-center mb-4 border-b pb-2">
+                <h3 class="text-lg font-bold">Create Meeting</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 text-2xl">&times;</button>
+            </div>
+            <div class="space-y-4">
+                <input id="mTitle" type="text" class="w-full p-2 border rounded" placeholder="Meeting Title">
+                <input id="mDate" type="date" class="w-full p-2 border rounded">
+                <input id="mTime" type="time" class="w-full p-2 border rounded">
+                <input id="mEmail" type="email" class="w-full p-2 border rounded" placeholder="Attendees (email)">
+                <button onclick="saveMeeting()"
+                    class="w-full bg-emerald-600 text-white py-2 rounded font-bold hover:bg-emerald-700">Save
+                    Meeting</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function addTask() {
+            const title = document.getElementById('taskTitle').value;
+            const date = document.getElementById('taskDate').value;
+            if (!title || !date) return alert("Please insert enough information!");
+
+            const list = document.getElementById('taskList');
+            const div = document.createElement('div');
+            div.className = "flex items-center justify-between bg-white p-3 rounded border border-gray-200 shadow-sm";
+            div.innerHTML = `
+                <span class="task-text text-gray-800">${title} — ${date}</span>
+                <div class="flex gap-2">
+                    <button onclick="completeTask(this, '${title}', '${date}')" class="done-btn bg-emerald-600 text-white px-3 py-1 rounded text-sm font-medium hover:bg-emerald-700">Done</button>
+                    <button onclick="openMeetingModal('${title}')" class="meeting-btn border border-gray-400 text-gray-600 px-3 py-1 rounded text-sm hover:bg-gray-50">Create Meeting</button>
+                </div>
+            `;
+            list.appendChild(div);
+
+            document.getElementById('taskTitle').value = '';
+            document.getElementById('taskDate').value = '';
+        }
+
+        function completeTask(btn, title, date) {
+            const taskRow = btn.closest('div.flex.items-center.justify-between');
+            if (!taskRow) return;
+
+            const textSpan = taskRow.querySelector('.task-text');
+            if (textSpan) {
+                textSpan.style.textDecoration = "line-through";
+                textSpan.style.color = "#9ca3af"; 
+                textSpan.style.opacity = "0.5";   
+            }
+
+            btn.classList.add('hidden');
+
+            const meetingBtn = taskRow.querySelector('.meeting-btn');
+            if (meetingBtn) {
+                meetingBtn.disabled = true;
+                meetingBtn.style.opacity = '0.4';
+                meetingBtn.style.cursor = 'not-allowed';
+                meetingBtn.classList.remove('hover:bg-gray-50'); 
+            }
+
+            const log = document.getElementById('calendarLog');
+            if (log) {
+                const entry = document.createElement('div');
+                entry.className = "bg-green-100 p-3 rounded border border-green-200 text-green-800 text-sm mb-2";
+                entry.innerHTML = `Completed: ${title}`;
+                log.prepend(entry);
+            }
+        }
+        function openMeetingModal(title) {
+            document.getElementById('mTitle').value = title;
+            document.getElementById('meetingModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('meetingModal').classList.add('hidden');
+        }
+
+        function saveMeeting() {
+            const title = document.getElementById('mTitle').value;
+            const date = document.getElementById('mDate').value;
+            const time = document.getElementById('mTime').value;
+            const email = document.getElementById('mEmail').value;
+
+            if (!title || !date || !time || !email) return alert("Please insert enough meeting information!");
+
+            const log = document.getElementById('calendarLog');
+            const entry = document.createElement('div');
+            entry.className = "bg-cyan-50 p-3 rounded border border-cyan-200 text-cyan-800 text-sm flex items-center gap-2";
+            entry.innerHTML = `<span>📌</span> <span>Meeting: ${title} on ${date} at ${time} with ${email}</span>`;
+            log.prepend(entry);
+
+            closeModal();
+        }
+    </script>
+</body>
+
+</html>

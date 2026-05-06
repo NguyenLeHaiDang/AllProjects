@@ -1,0 +1,23 @@
+/*
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/JSP_Servlet/CascadeStyleSheet.css to edit this template
+*/
+/* 
+    Created on : Sep 15, 2025, 9:26:39 AM
+    Author     : ADMIN
+*/
+table, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+td{
+    width: 40px;
+    height: 40px;
+    text-align: center;
+}
+.black {
+    background-color: black;
+}
+.white {
+    background-color: white;
+}

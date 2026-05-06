@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CompilerConfiguration">
+    <annotationProcessing>
+      <profile name="Maven default annotation processors profile" enabled="true">
+        <sourceOutputDir name="target/generated-sources/annotations" />
+        <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
+        <outputRelativeToContentRoot value="true" />
+        <module name="Task1" />
+        <module name="JavaHomework2" />
+        <module name="SpringAssignment1" />
+        <module name="FSA" />
+        <module name="JavaAssignment2" />
+        <module name="JavaAssignment1" />
+        <module name="JavaAssignment4" />
+        <module name="Application" />
+        <module name="JavaAssignment3" />
+        <module name="JavaHomework1" />
+      </profile>
+    </annotationProcessing>
+  </component>
+  <component name="JavacSettings">
+    <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="Application" options="-parameters" />
+      <module name="SpringAssignment1" options="-parameters" />
+    </option>
+  </component>
+</project>

@@ -1,0 +1,7 @@
+DomainLayer\Book.class
+RepositoryLayer\Repository.class
+DomainLayer\Members.class
+DomainLayer\Reservations.class
+PresentationLayer\Validation.class
+PresentationLayer\Main.class
+RepositoryLayer\DBSQL.class
